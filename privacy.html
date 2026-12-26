@@ -177,14 +177,14 @@
         <ul>
           <li><strong>Account</strong> &mdash; your email address, and the display name and profile-picture URL Google returns with it, together with whether Google reported the address verified.</li>
           <li><strong>Sign-in provider record</strong> &mdash; your Google account identifier, the scopes granted, and the tokens Google issues when you sign in. These are held server-side and are used only to establish and re-establish your MyKK account.</li>
-          <li><strong>Sessions</strong> &mdash; one record per sign-in, holding the session token, its expiry, and the browser user-agent string the sign-in came from. The record has a field for an originating IP address; our current deployment does not populate it, and no session on record carries one.</li>
+          <li><strong>Sessions</strong> &mdash; one record per sign-in, holding the session token, its expiry, and the browser user-agent string the sign-in came from. The record has a field for an originating IP address; our current deployment does not populate it, and no session on record carries one. Cloudflare, which runs our server, can keep the IP address itself in its request logs for up to 7 days.</li>
           <li><strong>Subscription and license records</strong> &mdash; your Stripe customer and subscription identifiers, the billing name Stripe Checkout collected, the plan, status, and the subscription&rsquo;s amount, currency, and billing interval, together with its trial end, current period end, and cancellation timestamps. The email address and the billing name on these records are stored encrypted, and the address is indexed in a form that allows a lookup without holding it in the clear. The device limit is a property of the product, not of your record.</li>
           <li><strong>Device activations</strong> &mdash; one record per activated device, holding a hashed device identifier and first-seen, last-seen, and deactivation timestamps. The raw device identifier is not stored, and neither is your browser&rsquo;s name or version.</li>
         </ul>
         <p>Payment details are never stored by us and never reach our servers. Card numbers are entered directly into Stripe Checkout; after a payment, Stripe notifies our API and we record only the subscription metadata listed above.</p>
         <p><strong>Confirming your email at checkout.</strong> When you enter an email address to buy, we first email a one-time link to that address, and only after you follow it do we send you to Stripe Checkout, so nobody can start a purchase as you. The link works once and expires after 30 minutes. While it&rsquo;s valid, we keep only a one-way hash of the address and the link&rsquo;s timestamps, and we clear that record after it expires.</p>
         <p><strong>Your email address.</strong> When you buy or start a trial, Stripe gives us your email address. We use it to send your subscription notices, receipts, and account notices, and to answer you. We don&rsquo;t send you emails about our other products. We never sell or rent your address, and we share it only with the providers named on this page.</p>
-        <p><strong>Who handles it for us.</strong> Forward Email delivers our emails, so it gets your address to do that. If you write to us, Forward Email carries your message to our inbox, which Proton hosts.</p>
+        <p><strong>Who handles it for us.</strong> Forward Email delivers our emails, so it gets your address to do that. If you write to us, Forward Email carries your message to our inbox, which Proton hosts. We use Claude, an AI assistant made by Anthropic, to help us read and answer our mail.</p>
 
         <h2>What leaves your device when a widget refreshes</h2>
         <p>This depends on whether you have the extension, and it is the part of this policy most likely to surprise you, so it is set out in full.</p>
@@ -238,6 +238,7 @@
           <li><strong>Stripe</strong> &mdash; processes payments and manages subscriptions, under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">its privacy policy</a>.</li>
           <li><strong>Forward Email</strong> &mdash; delivers our emails, so it gets your address.</li>
           <li><strong>Proton</strong> &mdash; hosts our inbox, so it holds the messages you send us.</li>
+          <li><strong>Anthropic</strong> &mdash; makes Claude, the AI assistant that helps us read and answer our mail, so it can see the messages you send us.</li>
           <li><strong>Cloudflare</strong> &mdash; hosts our API and database.</li>
           <li><strong>Plausible Analytics</strong> &mdash; self-hosted on our own infrastructure, recording anonymous, cookieless usage statistics. No cookies, no personal data, and no cross-site tracking.</li>
           <li><strong>Yahoo Finance</strong> &mdash; receives the ticker symbol or search text behind the stock widget, and nothing that identifies you.</li>
