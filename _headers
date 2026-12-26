@@ -1,7 +1,7 @@
 # Cloudflare Pages Headers — family standard (TGWAB dev-standards §12).
 # Strict CSP with the MyKK-specific allowances: connect-src api.mykk.us (the
 # Stripe-checkout session backend the Pro button POSTs to) and
-# mailer.thompsonblack.us (the shared first-party contact-form mailer).
+# mailer.tgwab.us (the shared first-party contact-form mailer).
 # script-src 'unsafe-inline' covers the pre-paint theme init, the nav script,
 # and the contact-form handler (no external scripts besides Plausible and
 # Turnstile). font-src keeps data: per the family baseline.
@@ -20,7 +20,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.thompsonblack.us https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://plausible.thompsonblack.us https://api.mykk.us https://mailer.thompsonblack.us; frame-src https://challenges.cloudflare.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.tgwab.us https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://plausible.tgwab.us https://api.mykk.us https://mailer.tgwab.us; frame-src https://challenges.cloudflare.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   ! Access-Control-Allow-Origin
 
 # pages.dev is never a canonical host (DS §11). Cloudflare noindexes PREVIEW
