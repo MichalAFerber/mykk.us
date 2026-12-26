@@ -673,3 +673,17 @@ describe('roadmap.html', () => {
     expect(marked).toEqual(Object.keys(PRO_FEATURES).sort());
   });
 });
+
+describe('privacy.html', () => {
+  // Michal, 2026-12-26: buyers get emails about other products only if they ask
+  // for them, and there is no way to ask yet. Any newsletter, from MailerLite or a
+  // replacement, must be opt-in, and this page must say how before this changes.
+  it('says buyers get no email about other products, and names who gets their address', () => {
+    const html = read('privacy.html');
+    expect(html).not.toMatch(/MailerLite|one-click unsubscribe|tell you about our other products/i);
+    expect(html).toContain('We don&rsquo;t send you emails about our other products.');
+    expect(html).toContain('Forward Email delivers our emails, so it gets your address to do that.');
+    expect(html).toContain('<li><strong>Forward Email</strong>');
+    expect(html).toContain('<li><strong>Proton</strong>');
+  });
+});
