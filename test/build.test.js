@@ -406,6 +406,10 @@ describe('privacy.html', () => {
     // The calendar widget needs Pro, and the extension's answer is final for Pro,
     // so no calendar URL reaches a public proxy.
     expect(html).not.toMatch(/corsproxy|allorigins/i);
+    // mykk.us-dashboard index.html, renderRssWidgets: a saved feed loads even
+    // while its widget is hidden, and addRssFeed needs Pro.
+    expect(html).toContain('RSS feeds already in your settings go to <code>api.rss2json.com</code>');
+    expect(html).toContain('That happens even though the widget is hidden.');
   });
 
   it('says what the extension keeps and when it asks us again', () => {

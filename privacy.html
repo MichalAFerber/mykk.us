@@ -190,10 +190,10 @@
         <h2>What leaves your device when a widget refreshes</h2>
         <p>This depends on whether you have the extension, and it is the part of this policy most likely to surprise you, so it is set out in full.</p>
         <p><strong>With the extension and an active Pro subscription</strong>, the stock, RSS, and calendar widgets fetch through our API rather than reaching out from your browser. The stock symbols, RSS feed URLs, and calendar feed URLs you have configured are sent to our server, which fetches them on your behalf. Routing calendar feeds this way is deliberate: a private calendar URL usually has a secret token in it, and this keeps that URL from being handed to a third-party proxy.</p>
-        <p><strong>Without the extension</strong>, only the RSS widget still fetches anything:</p>
+        <p><strong>Without the extension</strong>, of those three, only RSS feeds are still fetched:</p>
         <ul>
           <li><strong>Stocks are not fetched.</strong> The stock widget needs the extension and an active Pro subscription, so without them it sends nothing to us or to anyone else.</li>
-          <li><strong>RSS feeds go to <code>api.rss2json.com</code></strong>, a third-party service, which receives the feed URL.</li>
+          <li><strong>RSS feeds already in your settings go to <code>api.rss2json.com</code></strong>, a third-party service, which receives the feed URL and sees your IP address. That happens even though the widget is hidden. Adding a feed needs the extension and an active Pro subscription.</li>
           <li><strong>Calendar feeds are not fetched.</strong> The calendar widget needs the extension and Pro too, so without them it sends your feed URLs to no one.</li>
         </ul>
         <p><strong>What our server does with a URL you give it.</strong> The RSS and calendar endpoints fetch a URL you supplied, from our infrastructure. The fetch is guarded against being pointed at private networks, is capped at 2&nbsp;MB, and identifies itself upstream as <code>MyKK/1.0</code> with nothing about you attached. We do not store the URLs, and we do not store what comes back.</p>
@@ -244,7 +244,7 @@
           <li><strong>Plausible Analytics</strong> &mdash; self-hosted on our own infrastructure, recording anonymous, cookieless usage statistics. No cookies, no personal data, and no cross-site tracking.</li>
           <li><strong>Yahoo Finance</strong> &mdash; receives the ticker symbol or search text behind the stock widget, and nothing that identifies you.</li>
           <li><strong>Marketstack</strong> &mdash; only if you supply your own API key, in which case it receives that key and your symbols.</li>
-          <li><strong>rss2json</strong> &mdash; a third-party service the dashboard falls back to for RSS feeds when the extension is not present. It receives the feed URL. See the section above.</li>
+          <li><strong>rss2json</strong> &mdash; a third-party service that fetches the RSS feeds already in your dashboard settings when the extension is not present. It receives the feed URL and sees your IP address. See the section above.</li>
           <li><strong>jsDelivr, Google, unpkg, cdnjs, and QuoteSlate</strong> &mdash; your browser contacts them for the dashboard&rsquo;s bookmark icons, fonts, code, and quotes, so they see your IP address. jsDelivr and Google also see the names of your bookmarks&rsquo; sites.</li>
           <li><strong>OpenWeatherMap, CARTO, and X</strong> &mdash; only if you use the weather widget, its radar map, or the X widget. OpenWeatherMap receives your location and your API key, CARTO receives the map area you view, and X receives the account or post you chose.</li>
           <li><strong>Addresses you add yourself</strong> &mdash; such as an embedded page, an image, or your Donetick server. Your browser contacts them directly.</li>
