@@ -725,3 +725,21 @@ describe('how to turn on Pro', () => {
     }
   );
 });
+
+describe('the new tab page', () => {
+  // The extension has not replaced it since 1.0.3 (no chrome_url_overrides in
+  // mykk.us-extension/manifest.json), and the store page says so. What is left
+  // here is a kind of page, a browser's own menu name, or that denial.
+  it.each(['index.html', 'docs.html', 'thank-you.html', 'support.html'])(
+    '%s does not say MyKK takes it over',
+    (page) => {
+      const rest = read(page)
+        .replace(/<meta name="keywords"[^>]*>/, '')
+        .replace('"Start, home, and new tabs"', '')
+        .replace('start page / new tab dashboard', '')
+        .replace('It does not change your new tab page.', '');
+      expect(rest).not.toMatch(/new[- ]tab/i);
+      expect(rest).not.toMatch(/easier to set as your start page/i);
+    }
+  );
+});
