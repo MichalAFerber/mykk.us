@@ -413,6 +413,7 @@ describe('privacy.html', () => {
     expect(html).not.toContain('That happens even though the widget is hidden.');
     // Its sw.js answers with the stored page first, and fetches the new one for next time.
     expect(html).toContain('the copy of the dashboard it stored');
+    expect(html).toContain('and your weather location and API key to OpenWeatherMap, without Pro.');
   });
 
   it('says what the extension keeps and when it asks us again', () => {
