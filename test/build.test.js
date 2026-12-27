@@ -387,18 +387,25 @@ describe('privacy.html', () => {
 
   it('names every third party a widget can reach', () => {
     // The page named Stripe, Google, Cloudflare, and Plausible, and stopped.
-    // These five also receive data, three of them on the FREE tier with no
-    // account at all.
+    // These receive data too, or are contacted by the browser, most of them on
+    // the FREE tier with no account at all.
     const html = read('privacy.html');
     for (const party of [
       'Yahoo Finance',
       'Marketstack',
       'rss2json',
-      'corsproxy.io',
-      'allorigins.win',
+      'jsDelivr',
+      'unpkg',
+      'cdnjs',
+      'QuoteSlate',
+      'OpenWeatherMap',
+      'CARTO',
     ]) {
       expect(html, party).toContain(party);
     }
+    // The calendar widget needs Pro, and the extension's answer is final for Pro,
+    // so no calendar URL reaches a public proxy.
+    expect(html).not.toMatch(/corsproxy|allorigins/i);
   });
 
   it('says turning cloud sync off does not delete what was already synced', () => {
