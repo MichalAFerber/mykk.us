@@ -375,6 +375,11 @@ describe('privacy.html', () => {
     // code, and our own session token.
     expect(html).toMatch(/one-time code/i);
     expect(html).toMatch(/session token/i);
+    // From 1.3.1, the emailed link can finish in its own tab, and an address
+    // with no account is not used again (mykk.us-extension worker/src/account.js,
+    // ASK_COOKIE_TTL_S, seven days).
+    expect(html).toContain('The window, or the tab where you open our emailed link, hands the extension a <strong>one-time code');
+    expect(html).toContain('If the address you use has no MyKK account, a cookie at <code>api.mykk.us</code> remembers for up to seven days to ask you for an address again.');
   });
 
   // THE STORE-SUBMISSION BLOCKERS, pinned so they cannot silently return.
