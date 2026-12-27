@@ -193,7 +193,7 @@
         <ul>
           <li><strong>Stocks are not fetched.</strong> The stock widget needs the extension and an active Pro subscription, so without them it sends nothing to us or to anyone else.</li>
           <li><strong>RSS feeds go to <code>api.rss2json.com</code></strong>, a third-party service, which receives the feed URL.</li>
-          <li><strong>Calendar feeds are not fetched.</strong> The calendar widget needs them too, so without them it sends your feed URLs to no one.</li>
+          <li><strong>Calendar feeds are not fetched.</strong> The calendar widget needs the extension and Pro too, so without them it sends your feed URLs to no one.</li>
         </ul>
         <p><strong>What our server does with a URL you give it.</strong> The RSS and calendar endpoints fetch a URL you supplied, from our infrastructure. The fetch is guarded against being pointed at private networks, is capped at 2&nbsp;MB, and identifies itself upstream as <code>MyKK/1.0</code> with nothing about you attached. We do not store the URLs, and we do not store what comes back.</p>
         <p><strong>Where stock data comes from.</strong> By default we ask <strong>Yahoo Finance</strong>, sending only the ticker symbol or search text. If you have supplied a <strong>Marketstack</strong> key, we use Marketstack instead and forward your key to them as the API credential &mdash; so Marketstack sees your key and your symbols, and their terms govern what they do with it. Quote responses are cached for up to twenty-four hours, and symbol searches for up to seven days, keyed by symbol alone.</p>
