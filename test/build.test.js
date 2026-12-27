@@ -403,13 +403,16 @@ describe('privacy.html', () => {
     ]) {
       expect(html, party).toContain(party);
     }
-    // The calendar widget needs Pro, and the extension's answer is final for Pro,
-    // so no calendar URL reaches a public proxy.
-    expect(html).not.toMatch(/corsproxy|allorigins/i);
-    // mykk.us-dashboard index.html, renderRssWidgets: a saved feed loads even
-    // while its widget is hidden, and addRssFeed needs Pro.
-    expect(html).toContain('RSS feeds already in your settings go to <code>api.rss2json.com</code>');
-    expect(html).toContain('That happens even though the widget is hidden.');
+    // mykk.us-dashboard index.html: loadRssFeed and loadIcsEvents need Pro, and
+    // extProxySupported sends an extension older than 1.0.6 to these three.
+    expect(html).toContain('none of the three is fetched');
+    expect(html).toContain('older than 1.0.6');
+    for (const service of ['api.rss2json.com', 'corsproxy.io', 'allorigins.win']) {
+      expect(html, service).toContain(`<code>${service}</code>`);
+    }
+    expect(html).not.toContain('That happens even though the widget is hidden.');
+    // Its sw.js answers with the stored page first, and fetches the new one for next time.
+    expect(html).toContain('the copy of the dashboard it stored');
   });
 
   it('says what the extension keeps and when it asks us again', () => {
