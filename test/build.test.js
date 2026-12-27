@@ -22,6 +22,7 @@ describe('Static site — required files', () => {
     'roadmap.html',
     'changelog.html',
     'thank-you.html',
+    'removed.html',
     'styles.css',
     'script.js',
     'checkout-email.js',
@@ -546,6 +547,7 @@ describe('contact routes through the support form, not an email address', () => 
     'roadmap.html',
     'changelog.html',
     'thank-you.html',
+    'removed.html',
     '404.html',
   ];
 
@@ -709,6 +711,48 @@ describe('privacy.html', () => {
     // Approved word for word, 2026-12-26.
     expect(html).toContain('We use Claude, an AI assistant made by Anthropic, to help us read and answer our mail.');
     expect(html).toContain('<li><strong>Anthropic</strong>');
+  });
+});
+
+describe('removed.html', () => {
+  // The page Chrome opens when somebody removes the extension (Michal, 2026-12-26).
+  const html = read('removed.html');
+
+  it('is out of search and out of the sitemap', () => {
+    expect(html).toContain('<meta name="robots" content="noindex,follow">');
+    expect(read('sitemap.xml')).not.toContain('/removed');
+  });
+
+  it('asks one question, with the six answers the mailer takes', () => {
+    const codes = [...html.matchAll(/<input type="radio" name="answer" value="(\w+)" required>/g)].map((m) => m[1]);
+    expect(codes).toEqual(['not_needed', 'not_working', 'missing_feature', 'hard_to_use', 'too_paid', 'other']);
+    expect(html).toContain('<textarea name="comment" rows="3" maxlength="500"');
+    expect(html).toContain('Why did you remove MyKK?');
+  });
+
+  // The page and privacy.html both say Cloudflare checks a visitor when an answer is picked, so its script may
+  // not be in the page.
+  it('loads nothing from Turnstile until an answer is picked', () => {
+    expect(html).not.toMatch(/<script[^>]*challenges\.cloudflare\.com/);
+    const start = html.indexOf('const check = () => {');
+    expect(start).toBeGreaterThan(0);
+    expect(html.indexOf('challenges.cloudflare.com/turnstile')).toBeGreaterThan(start);
+    const calls = [...html.matchAll(/^ *check\(\);$/gm)].map((m) => html.slice(0, m.index));
+    expect(calls).toHaveLength(2);
+    expect(calls[0].lastIndexOf('const checked = () => {')).toBeGreaterThan(start);
+    expect(calls[1].lastIndexOf("addEventListener('change'")).toBeGreaterThan(start);
+  });
+
+  it('uses the contact form\'s widget, and posts to a mailer the CSP allows', () => {
+    const key = /data-sitekey="([^"]+)"/;
+    expect(html.match(key)[1]).toBe(read('support.html').match(key)[1]);
+    const [, host] = html.match(/fetch\('(https:\/\/[^/]+)\/removed\/mykk'/);
+    expect(read('support.html')).toContain(`${host}/contact/mykk`);
+    expect(read('_headers').match(/Security-Policy:.*connect-src ([^;]*)/)[1].split(' ')).toContain(host);
+  });
+
+  it('says thank you only when the answer was kept', () => {
+    expect(html).toContain('return res.ok && (await res.json()).saved === true;');
   });
 });
 
