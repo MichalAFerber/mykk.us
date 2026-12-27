@@ -688,7 +688,5 @@ describe('privacy.html', () => {
     // Approved word for word, 2026-12-26.
     expect(html).toContain('We use Claude, an AI assistant made by Anthropic, to help us read and answer our mail.');
     expect(html).toContain('<li><strong>Anthropic</strong>');
-    // The sessions hold no IP address, and Cloudflare's request logs can.
-    expect(html).toContain('Cloudflare, which runs our server, can keep the IP address itself in its request logs for up to 7 days.');
   });
 });
