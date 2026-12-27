@@ -431,15 +431,16 @@ describe('privacy.html', () => {
     expect(html).not.toMatch(/the IP address and browser user-agent string/i);
   });
 
-  it('does not say that signing out in the extension revokes the token', () => {
-    // handleDeactivate (mykk.us-extension worker/src/routes.js) frees the device
-    // but revokes only the older kind of token. Signing out at account.tgwab.us
-    // revokes the current kind (tgwab-account src/revoke.js). If the Worker
-    // starts revoking it too, change this sentence and this test together.
+  it('says what each sign-out ends', () => {
+    // The extension's sign-out ends its own token (mykk.us-extension
+    // worker/src/routes.js, handleDeactivate); signing out at account.tgwab.us
+    // ends them all (tgwab-account src/revoke.js).
     const html = read('privacy.html');
     expect(html).not.toMatch(/Signing out revokes the session record immediately/i);
-    expect(html).toContain('the token stays valid until its thirty days are up');
-    expect(html).toContain('ends every MyKK session token on your account at once');
+    expect(html).toContain('Signing out in the extension ends its MyKK session token at once');
+    expect(html).toContain('ends every MyKK session token on your account');
+    expect(html).toContain('deactivates that device, ends its session token,');
+    expect(html).toContain('valid for thirty days, or until you sign out');
   });
 
   it('names the mail the Worker sends, and does not claim it sends none', () => {
@@ -706,4 +707,21 @@ describe('privacy.html', () => {
     expect(html).toContain('We use Claude, an AI assistant made by Anthropic, to help us read and answer our mail.');
     expect(html).toContain('<li><strong>Anthropic</strong>');
   });
+});
+
+describe('how to turn on Pro', () => {
+  // Pro follows the email address used to subscribe, signed in from the
+  // extension. Google is one way to sign in, not the requirement, and Google
+  // sign-in on the dashboard turns on cloud sync only: Pro there comes from the
+  // extension (isExtensionSubscriptionActive in mykk.us-dashboard/index.html).
+  it.each(['index.html', 'terms.html', 'docs.html', 'roadmap.html', 'thank-you.html'])(
+    '%s does not tie Pro to a Google account',
+    (page) => {
+      const html = read(page);
+      expect(html).not.toMatch(/same Google account/i);
+      expect(html).not.toMatch(/Google[^.<]*(?:activate Pro|and Pro features|for Pro features)/i);
+      expect(html).not.toMatch(/Pro features<\/strong>[^<]*sign in with Google/i);
+      expect(html).not.toMatch(/beyond Google[^<]*activate Pro/i);
+    }
+  );
 });

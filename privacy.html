@@ -161,7 +161,7 @@
           <li>If you choose Google, you sign in on Google&rsquo;s own pages. We ask Google for your name, email address, and profile picture, and nothing else. The extension itself gets nothing from Google.</li>
           <li>The window hands the extension a <strong>one-time code that expires after sixty seconds</strong>. The extension exchanges it, with its device identifier, for a <strong>MyKK session token</strong>. This token is ours, not Google&rsquo;s, and it works only for MyKK. The extension sends it with its requests to our API at <code>api.mykk.us</code>, which answers with your email address and subscription status.</li>
         </ol>
-        <p>A MyKK session token is valid for thirty days. After that, you sign in again. Our API also still accepts an older session token, issued by the Google sign-in this one replaced, and renews it while it is used.</p>
+        <p>A MyKK session token is valid for thirty days, or until you sign out. After that, you sign in again. Our API also still accepts an older session token, issued by the Google sign-in this one replaced, and renews it while it is used.</p>
 
         <h2>What the extension stores on your device</h2>
         <ul>
@@ -202,7 +202,7 @@
         <ul>
           <li><strong>Local data</strong> lasts until you clear your browser storage or uninstall the extension. Signing out in the extension popup clears the session token and cached subscription status, but not the device identifier.</li>
           <li><strong>Account, subscription, license, and device-activation records</strong> persist until you ask us to remove them. A device you have signed out of is marked deactivated rather than deleted.</li>
-          <li><strong>Sessions</strong> end sooner than their records do. Signing out in the extension erases the token from your browser, but the token stays valid until its thirty days are up. Signing out at <code>account.tgwab.us</code> ends every MyKK session token on your account at once, and deletes the record of that sign-in. We keep the record of an ended token until you ask us to remove it. A sign-in record that has expired is deleted the next time your browser presents it.</li>
+          <li><strong>Sessions</strong> end when you sign out or when they expire. Signing out in the extension ends its MyKK session token at once; if it cannot reach us, the token ends when its thirty days are up. Signing out at <code>account.tgwab.us</code> ends every MyKK session token on your account, and deletes the record of that sign-in. We keep the record of an ended token until you ask us to remove it. A sign-in record that has expired is deleted the next time your browser presents it.</li>
           <li><strong>Synced settings</strong> stay in our Firebase project until you ask us to delete them. Turning cloud sync off does not remove them &mdash; see &ldquo;Your rights and controls&rdquo;.</li>
           <li><strong>Cancelled subscriptions</strong> are kept, marked inactive, so access can be restored if you resubscribe.</li>
           <li><strong>Stripe</strong> keeps payment and invoice records under its own retention rules.</li>
@@ -247,7 +247,7 @@
 
         <h2>Your rights and controls</h2>
         <ul>
-          <li><strong>Sign out</strong> &mdash; the button in the extension popup deactivates that device and clears the session token and cached subscription data from it. To end every MyKK session token on your account, sign out at <code>account.tgwab.us</code>.</li>
+          <li><strong>Sign out</strong> &mdash; the button in the extension popup deactivates that device, ends its session token, and clears the token and cached subscription data from it. To end every MyKK session token on your account, sign out at <code>account.tgwab.us</code>.</li>
           <li><strong>Uninstall</strong> &mdash; removes every trace of extension data from your device.</li>
           <li><strong>Turn off cloud sync</strong> &mdash; in dashboard Settings. This stops further uploads and signs you out of Firebase, but <strong>it does not delete what has already been synced</strong>; that copy stays in our Firebase project until you ask us to remove it. Use the contact form below.</li>
           <li><strong>Manage or cancel Pro</strong> &mdash; through the Stripe customer portal, linked from the subscription email Stripe sends you.</li>
