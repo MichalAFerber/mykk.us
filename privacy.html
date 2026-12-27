@@ -169,6 +169,7 @@
           <li><strong>Session token</strong> &mdash; the bearer described above, in <code>chrome.storage.local</code>.</li>
           <li><strong>Device identifier</strong> &mdash; a random identifier generated once per browser installation, so we can enforce the per-subscription device limit (three by default).</li>
           <li><strong>Cached subscription status</strong> &mdash; your plan and email address, so Pro features work without a request on every page load. The extension rechecks this with our API roughly once a day, and when you open its popup while Pro is on.</li>
+          <li><strong>Sign-in notes</strong> &mdash; whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.</li>
         </ul>
         <p>The extension does not read your browsing history, the contents of other tabs or windows, or form data.</p>
 

@@ -412,6 +412,8 @@ describe('privacy.html', () => {
     // From 1.3.1: the popup asks for the renewal date and never saves it.
     const html = read('privacy.html');
     expect(html).toContain('rechecks this with our API roughly once a day, and when you open its popup while Pro is on.');
+    // utils/signin.js and utils/storage.js, ASK_FOR_ACCOUNT.
+    expect(html).toContain('whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.');
   });
 
   it('says turning cloud sync off does not delete what was already synced', () => {
