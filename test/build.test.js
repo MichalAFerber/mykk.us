@@ -408,6 +408,12 @@ describe('privacy.html', () => {
     expect(html).not.toMatch(/corsproxy|allorigins/i);
   });
 
+  it('says what the extension keeps and when it asks us again', () => {
+    // From 1.3.1: the popup asks for the renewal date and never saves it.
+    const html = read('privacy.html');
+    expect(html).toContain('rechecks this with our API roughly once a day, and when you open its popup while Pro is on.');
+  });
+
   it('says turning cloud sync off does not delete what was already synced', () => {
     // `signOutUser()` calls auth.signOut() and nothing else; no code path in the
     // dashboard deletes the Firestore document.
