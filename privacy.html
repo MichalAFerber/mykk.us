@@ -189,7 +189,7 @@
         <h2>What leaves your device when a widget refreshes</h2>
         <p>This depends on whether you have the extension, and it is the part of this policy most likely to surprise you, so it is set out in full.</p>
         <p><strong>With the extension and an active Pro subscription</strong>, the stock, RSS, and calendar widgets fetch through our API rather than reaching out from your browser. The stock symbols, RSS feed URLs, and calendar feed URLs you have configured are sent to our server, which fetches them on your behalf. Routing calendar feeds this way is deliberate: a private calendar URL usually has a secret token in it, and this keeps that URL from being handed to a third-party proxy.</p>
-        <p><strong>Without the extension</strong>, the widgets fall back to the paths they used before it existed, and those are different:</p>
+        <p><strong>Without the extension</strong>, only the RSS widget still fetches anything:</p>
         <ul>
           <li><strong>Stocks are not fetched.</strong> The stock widget needs the extension and an active Pro subscription, so without them it sends nothing to us or to anyone else.</li>
           <li><strong>RSS feeds go to <code>api.rss2json.com</code></strong>, a third-party service, which receives the feed URL.</li>
