@@ -766,7 +766,7 @@ describe('privacy.html', () => {
   it('says what is kept when somebody answers why they removed the extension', () => {
     const html = read('privacy.html');
     expect(read('removed.html')).toContain('href="/privacy#removed"');
-    expect(html).toContain('<h2 id="removed">If you remove the extension</h2>');
+    expect(html).toContain('<h2 id="removed" style="scroll-margin-top:80px">If you remove the extension</h2>');
     expect(html).toContain('We keep your answer, any comment you add, the product&rsquo;s name, and the date for one year');
     expect(html).toContain('we don&rsquo;t keep your IP address with your answer');
     expect(html).toContain('which are deleted automatically after one year');
