@@ -751,6 +751,11 @@ describe('removed.html', () => {
     expect(read('_headers').match(/Security-Policy:.*connect-src ([^;]*)/)[1].split(' ')).toContain(host);
   });
 
+  it('gives the button the focus back after a failure, and asks for the small box on a small phone', () => {
+    expect(html).toMatch(/button\.disabled = false;\s+\/\/[^\n]*\s+if \(document\.activeElement === document\.body\) button\.focus\(\);/);
+    expect(html).toContain("size: el('rm-check').clientWidth < 300 ? 'compact' : 'normal',");
+  });
+
   it('says thank you only when the answer was kept', () => {
     expect(html).toContain('return res.ok && (await res.json()).saved === true;');
   });

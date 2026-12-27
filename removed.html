@@ -254,6 +254,8 @@
           widget = window.turnstile.render('#rm-check', {
             sitekey,
             appearance: 'interaction-only',
+            // Turnstile's usual box is 300 pixels wide, and a small phone has less room than that.
+            size: el('rm-check').clientWidth < 300 ? 'compact' : 'normal',
             callback: settle,
             'expired-callback': () => { token = ''; },
             'error-callback': () => { broken = true; settle(''); },
@@ -312,6 +314,8 @@
         el('rm-error').hidden = false;
         button.textContent = 'Try again';
         button.disabled = false;
+        // Disabling it took the focus away.
+        if (document.activeElement === document.body) button.focus();
       });
     })();
   </script>
