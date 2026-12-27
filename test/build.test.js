@@ -751,8 +751,16 @@ describe('removed.html', () => {
     expect(read('_headers').match(/Security-Policy:.*connect-src ([^;]*)/)[1].split(' ')).toContain(host);
   });
 
-  it('gives the button the focus back after a failure, and asks for the small box on a small phone', () => {
-    expect(html).toMatch(/button\.disabled = false;\s+\/\/[^\n]*\s+if \(document\.activeElement === document\.body\) button\.focus\(\);/);
+  it('says it is sending, gives up after 15 seconds, and gives the button the focus back after a failure', () => {
+    expect(html).toContain('<p id="rm-status" role="status" tabindex="-1"></p>');
+    expect(html).toMatch(/if \(document\.activeElement === button\) status\.focus\(\{ preventScroll: true \}\);\s+button\.disabled = true;\s+button\.textContent = status\.textContent = 'Sending…';/);
+    expect(html).toContain('signal: AbortSignal.timeout(15000),');
+    expect(html).toMatch(/button\.disabled = false;\s+\/\/[^\n]*\s+if \(\[document\.body, status, el\('rm-check'\)\]\.includes\(document\.activeElement\)\) button\.focus\(\);/);
+  });
+
+  it('shows Turnstile\'s box when Send waits for a click in it, and asks for the small one on a small phone', () => {
+    expect(html).toContain('<div id="rm-check" tabindex="-1"></div>');
+    expect(html).toContain("'before-interactive-callback': () => { asking = true; show(); },");
     expect(html).toContain("size: el('rm-check').clientWidth < 300 ? 'compact' : 'normal',");
   });
 
