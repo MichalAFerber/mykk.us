@@ -357,13 +357,18 @@ describe('privacy.html', () => {
     expect(html).not.toMatch(/getAuthToken/i);
     // Chrome's identity API no longer manages any OAuth token for MyKK —
     // launchWebAuthFlow is redirect plumbing, and Google's tokens are held
-    // server-side by the Worker.
+    // server-side.
     expect(html).not.toMatch(/OAuth tokens are managed by Chrome/i);
   });
 
   it('describes the flow the extension actually uses', () => {
     const html = read('privacy.html');
-    // Sign-in happens on the Worker, not in the extension.
+    // Since extension 1.1.4, sign-in happens on the shared account page, not on
+    // the MyKK Worker and not only through Google.
+    expect(html).toContain('Your browser opens a window at <code>account.tgwab.us</code>');
+    expect(html).toContain('with a link we email you, with Google, or with a password or passkey');
+    expect(html).not.toMatch(/Sign in with Google&rdquo; in the extension popup/i);
+    expect(html).not.toMatch(/open a window at <code>api\.mykk\.us/i);
     expect(html).toContain('api.mykk.us');
     // The two artefacts that replaced the Google token: a short-lived one-time
     // code, and our own session token.
@@ -410,9 +415,10 @@ describe('privacy.html', () => {
   });
 
   it('states the session lifetime the Worker actually issues', () => {
-    // better-auth's 7-day default was correct until @tgwab/auth 0.3.1 landed in
-    // mykk.us-extension #19, which sets expiresIn to 30 days.
+    // 30 days from sign-in, and using the token does not extend it
+    // (tgwab-account src/api.js). Only the older session token slides.
     const html = read('privacy.html');
+    expect(html).not.toMatch(/thirty days and is renewed while you keep using it/i);
     expect(html).toMatch(/session token is valid for thirty days/i);
     expect(html).not.toMatch(/session token is valid for seven days/i);
   });
@@ -423,6 +429,17 @@ describe('privacy.html', () => {
     const html = read('privacy.html');
     expect(html).not.toMatch(/a hashed device identifier, the browser name/i);
     expect(html).not.toMatch(/the IP address and browser user-agent string/i);
+  });
+
+  it('does not say that signing out in the extension revokes the token', () => {
+    // handleDeactivate (mykk.us-extension worker/src/routes.js) frees the device
+    // but revokes only the older kind of token. Signing out at account.tgwab.us
+    // revokes the current kind (tgwab-account src/revoke.js). If the Worker
+    // starts revoking it too, change this sentence and this test together.
+    const html = read('privacy.html');
+    expect(html).not.toMatch(/Signing out revokes the session record immediately/i);
+    expect(html).toContain('the token stays valid until its thirty days are up');
+    expect(html).toContain('ends every MyKK session token on your account at once');
   });
 
   it('names the mail the Worker sends, and does not claim it sends none', () => {
