@@ -439,7 +439,10 @@ describe('privacy.html', () => {
     expect(html).not.toMatch(/Signing out revokes the session record immediately/i);
     expect(html).toContain('Signing out in the extension ends its MyKK session token at once');
     expect(html).toContain('ends every MyKK session token on your account');
-    expect(html).toContain('deactivates that device, ends its session token,');
+    // Sign-out clears the device even when the server can't be reached; the
+    // token then lasts its thirty days, as the Sessions line says.
+    expect(html).toContain('if it cannot reach us, the token ends when its thirty days are up');
+    expect(html).toContain('if it can reach us, deactivates the device and ends the token at once');
     expect(html).toContain('valid for thirty days, or until you sign out');
   });
 
