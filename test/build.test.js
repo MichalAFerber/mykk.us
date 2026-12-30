@@ -36,6 +36,16 @@ describe('Static site — required files', () => {
   });
 });
 
+describe('thank-you.html', () => {
+  // Stripe sends the buyer to /thank-you/?session_id=..., and Plausible reports
+  // the whole address of the page it runs on.
+  it('loads no script from another host, so the Checkout session ID stays here', () => {
+    const external = /<script[^>]*\ssrc=["']?(?:https?:)?\/\//i;
+    expect(read('index.html')).toMatch(external);
+    expect(read('thank-you.html')).not.toMatch(external);
+  });
+});
+
 describe('script.js', () => {
   it('parses as valid JavaScript', () => {
     expect(() =>
