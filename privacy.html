@@ -151,8 +151,8 @@
 
         <h2>What the dashboard stores</h2>
         <p>The dashboard keeps your configuration in your browser&rsquo;s <code>localStorage</code>: widget layout, bookmarks, notepad contents, calendar feed URLs, stock symbols, theme, custom CSS, and any API keys you enter for the weather and stock widgets. It stays there unless you turn on cloud sync, or unless a widget has to fetch something &mdash; see &ldquo;What leaves your device when a widget refreshes&rdquo; below, which is the honest answer to what reaches us and when.</p>
-        <p>Cloud sync is off by default. When you turn it on and sign in with Google, the dashboard uploads your <strong>whole settings object</strong> to a Google Firebase project <strong>we operate</strong> (<code>start-mykk-us</code>), stored under your Google account. That object is more than layout: it includes your bookmarks, your calendar and RSS feed URLs, and <strong>any weather or stock API keys you have entered</strong>. Firebase also records the Google account you sync with &mdash; its email address, display name, profile photo, and sign-in times.</p>
-        <p>You can point the dashboard at a Firebase project of your own in Settings instead, in which case none of it touches our infrastructure.</p>
+        <p>Cloud sync is off by default. When you turn it on and sign in with Google, the dashboard uploads your <strong>whole settings object</strong> to a Google Firebase project <strong>we operate</strong> (<code>start-mykk-us</code>), stored under your Google account. That object is more than layout: it includes your bookmarks, your calendar and RSS feed URLs, and <strong>any weather or stock API keys, and any Donetick address and token, you have entered</strong>. Firebase also records the Google account you sync with &mdash; its email address, display name, profile photo, and sign-in times.</p>
+        <p>You can point the dashboard at a Firebase project of your own instead, by importing a settings file that names it, in which case none of it touches our infrastructure.</p>
 
         <h2>How signing in to the extension works</h2>
         <ol>
@@ -167,7 +167,7 @@
         <ul>
           <li><strong>Session token</strong> &mdash; the bearer described above, in <code>chrome.storage.local</code>.</li>
           <li><strong>Device identifier</strong> &mdash; a random identifier generated once per browser installation, so we can enforce the per-subscription device limit (three by default).</li>
-          <li><strong>Cached subscription status</strong> &mdash; your plan, email address, and expiry, so Pro features work without a request on every page load. The extension rechecks this with our API roughly once a day.</li>
+          <li><strong>Cached subscription status</strong> &mdash; your plan and email address, so Pro features work without a request on every page load. The extension rechecks this with our API roughly once a day.</li>
         </ul>
         <p>The extension does not read your browsing history, the contents of other tabs or windows, or form data.</p>
 
@@ -188,12 +188,14 @@
         <h2>What leaves your device when a widget refreshes</h2>
         <p>This depends on whether you have the extension, and it is the part of this policy most likely to surprise you, so it is set out in full.</p>
         <p><strong>With the extension and an active Pro subscription</strong>, the stock, RSS, and calendar widgets fetch through our API rather than reaching out from your browser. The stock symbols, RSS feed URLs, and calendar feed URLs you have configured are sent to our server, which fetches them on your behalf. Routing calendar feeds this way is deliberate: a private calendar URL usually has a secret token in it, and this keeps that URL from being handed to a third-party proxy.</p>
-        <p><strong>Without the extension</strong>, the widgets fall back to the paths they used before it existed, and those are different:</p>
+        <p><strong>Without the extension, or without an active Pro subscription</strong>, none of the three is fetched. The stock symbols and feed URLs you saved stay in your settings, and these widgets send them to no one.</p>
+        <p><strong>With Pro and a version of the extension older than 1.0.6</strong>, the extension can&rsquo;t fetch feeds, so the dashboard uses third-party services instead. Each one receives the feed URL and sees your IP address. Updating the extension stops this.</p>
         <ul>
-          <li><strong>Stocks reach us anyway.</strong> The dashboard calls our API directly with the symbols you have configured &mdash; and, if you have entered a Marketstack API key in Settings, <strong>with that key</strong>. This happens with no extension, no subscription, and no cloud sync.</li>
-          <li><strong>RSS feeds go to <code>api.rss2json.com</code></strong>, a third-party service, which receives the feed URL.</li>
-          <li><strong>Calendar feeds go to <code>corsproxy.io</code> and then <code>api.allorigins.win</code></strong> when the feed itself does not permit a direct browser fetch. Those services receive the feed URL, secret token included. If that matters to you, install the extension or use a feed that does not embed a token.</li>
+          <li><strong>RSS feeds</strong> go to <code>api.rss2json.com</code>.</li>
+          <li><strong>Calendar feeds</strong> are first requested from the calendar&rsquo;s own address. If that fails, the feed URL, including any secret token in it, goes to <code>corsproxy.io</code>, and if that fails too, to <code>allorigins.win</code>.</li>
+          <li><strong>Stock symbols</strong> still go to our server.</li>
         </ul>
+        <p><strong>Just after we update the dashboard</strong>, your browser can open the copy of the dashboard it stored on your last visit one more time. Earlier copies could send the feeds in your settings to these three services, and your weather location and API key to OpenWeatherMap, without Pro.</p>
         <p><strong>What our server does with a URL you give it.</strong> The RSS and calendar endpoints fetch a URL you supplied, from our infrastructure. The fetch is guarded against being pointed at private networks, is capped at 2&nbsp;MB, and identifies itself upstream as <code>MyKK/1.0</code> with nothing about you attached. We do not store the URLs, and we do not store what comes back.</p>
         <p><strong>Where stock data comes from.</strong> By default we ask <strong>Yahoo Finance</strong>, sending only the ticker symbol or search text. If you have supplied a <strong>Marketstack</strong> key, we use Marketstack instead and forward your key to them as the API credential &mdash; so Marketstack sees your key and your symbols, and their terms govern what they do with it. Quote responses are cached for up to twenty-four hours, and symbol searches for up to seven days, keyed by symbol alone.</p>
 
@@ -228,7 +230,7 @@
         <h2>What we do not collect</h2>
         <ul>
           <li>Your browsing history, or the contents of other tabs or windows</li>
-          <li>The contents of what you write in the dashboard &mdash; notes, bookmarks, and layout stay on your device unless you turn on cloud sync</li>
+          <li>The contents of what you write in the dashboard &mdash; notes stay on your device, and so do bookmarks and layout unless you turn on cloud sync. To show a bookmark&rsquo;s icon, though, your browser gives the name of its site to jsDelivr, and sometimes to Google</li>
           <li>Cross-site tracking or advertising profiles</li>
           <li>Advertising or tracking cookies</li>
           <li>Your postal address, date of birth, or telephone number</li>
@@ -236,7 +238,7 @@
         </ul>
 
         <h2>Who we share it with</h2>
-        <p>We do not sell your data, and we do not share it for anyone else&rsquo;s advertising, analytics, or marketing. It reaches only the providers we depend on to run MyKK:</p>
+        <p>We do not sell your data, and we do not share it for anyone else&rsquo;s advertising, analytics, or marketing. It reaches only the providers we depend on to run MyKK, and the ones your browser contacts directly to show the dashboard:</p>
         <ul>
           <li><strong>Google</strong> &mdash; signs you in if you choose Google, and hosts Firebase if you use cloud sync, under <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">its privacy policy</a>.</li>
           <li><strong>Stripe</strong> &mdash; processes payments and manages subscriptions, under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">its privacy policy</a>.</li>
@@ -247,15 +249,18 @@
           <li><strong>Plausible Analytics</strong> &mdash; self-hosted on our own infrastructure, recording anonymous, cookieless usage statistics. No cookies, no personal data, and no cross-site tracking.</li>
           <li><strong>Yahoo Finance</strong> &mdash; receives the ticker symbol or search text behind the stock widget, and nothing that identifies you.</li>
           <li><strong>Marketstack</strong> &mdash; only if you supply your own API key, in which case it receives that key and your symbols.</li>
-          <li><strong>rss2json, corsproxy.io, and allorigins.win</strong> &mdash; third-party services the dashboard falls back to for RSS and calendar feeds when the extension is not present. They receive the feed URL. See the section above.</li>
+          <li><strong>rss2json, corsproxy.io, and allorigins.win</strong> &mdash; third-party services that fetch feeds when your copy of the extension is older than 1.0.6: rss2json for RSS feeds, and the other two for calendars. They receive the feed URL and see your IP address. See the section above.</li>
+          <li><strong>jsDelivr, Google, unpkg, cdnjs, and QuoteSlate</strong> &mdash; your browser contacts them for the dashboard&rsquo;s bookmark icons, fonts, code, and quotes, so they see your IP address. jsDelivr and Google also see the names of your bookmarks&rsquo; sites.</li>
+          <li><strong>OpenWeatherMap, CARTO, and X</strong> &mdash; only if you use the weather widget, its radar map, or the X widget. OpenWeatherMap receives your location and your API key, CARTO receives the map area you view, and X receives the account or post you chose.</li>
+          <li><strong>Addresses you add yourself</strong> &mdash; such as an embedded page, an image, or your Donetick server. Your browser contacts them directly.</li>
         </ul>
 
         <h2>Your rights and controls</h2>
         <ul>
           <li><strong>Sign out</strong> &mdash; the button in the extension popup clears the session token and cached subscription data from that device and, if it can reach us, deactivates the device and ends the token at once. To end every MyKK session token on your account, sign out at <code>account.tgwab.us</code>.</li>
-          <li><strong>Uninstall</strong> &mdash; removes every trace of extension data from your device.</li>
+          <li><strong>Uninstall</strong> &mdash; removes everything the extension stored on your device. The dashboard&rsquo;s own data stays in your browser until you clear it, including its record that the extension and Pro were used there.</li>
           <li><strong>Turn off cloud sync</strong> &mdash; in dashboard Settings. This stops further uploads and signs you out of Firebase, but <strong>it does not delete what has already been synced</strong>; that copy stays in our Firebase project until you ask us to remove it. Use the contact form below.</li>
-          <li><strong>Manage or cancel Pro</strong> &mdash; through the Stripe customer portal, linked from the subscription email Stripe sends you.</li>
+          <li><strong>Manage or cancel Pro</strong> &mdash; through the Stripe customer portal: sign in at <code>account.tgwab.us</code>, choose Manage next to MyKK, then choose Manage billing.</li>
           <li><strong>See or delete what we hold</strong> &mdash; ask through our <a href="/support">contact form</a>, from the address associated with your subscription. We will remove your account, sign-in provider record, sessions, subscription and license records, device activations, and your synced settings.</li>
         </ul>
 

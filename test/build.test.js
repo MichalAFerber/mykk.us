@@ -408,18 +408,33 @@ describe('privacy.html', () => {
 
   it('names every third party a widget can reach', () => {
     // The page named Stripe, Google, Cloudflare, and Plausible, and stopped.
-    // These five also receive data, three of them on the FREE tier with no
-    // account at all.
+    // These receive data too, or are contacted by the browser, most of them on
+    // the FREE tier with no account at all.
     const html = read('privacy.html');
     for (const party of [
       'Yahoo Finance',
       'Marketstack',
       'rss2json',
-      'corsproxy.io',
-      'allorigins.win',
+      'jsDelivr',
+      'unpkg',
+      'cdnjs',
+      'QuoteSlate',
+      'OpenWeatherMap',
+      'CARTO',
     ]) {
       expect(html, party).toContain(party);
     }
+    // mykk.us-dashboard index.html: loadRssFeed and loadIcsEvents need Pro, and
+    // extProxySupported sends an extension older than 1.0.6 to these three.
+    expect(html).toContain('none of the three is fetched');
+    expect(html).toContain('older than 1.0.6');
+    for (const service of ['api.rss2json.com', 'corsproxy.io', 'allorigins.win']) {
+      expect(html, service).toContain(`<code>${service}</code>`);
+    }
+    expect(html).not.toContain('That happens even though the widget is hidden.');
+    // Its sw.js answers with the stored page first, and fetches the new one for next time.
+    expect(html).toContain('the copy of the dashboard it stored');
+    expect(html).toContain('and your weather location and API key to OpenWeatherMap, without Pro.');
   });
 
   it('says turning cloud sync off does not delete what was already synced', () => {
