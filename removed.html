@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="One question about why you removed MyKK. You can skip it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mykk.us/removed">
+  <meta property="og:title" content="Removed - MyKK">
+  <meta property="og:description" content="One question about why you removed MyKK. You can skip it.">
+  <meta property="og:image" content="https://mykk.us/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="MyKK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@michalaferber">
+  <meta name="twitter:title" content="Removed - MyKK">
+  <meta name="twitter:description" content="One question about why you removed MyKK. You can skip it.">
+  <meta name="twitter:image" content="https://mykk.us/og.png">
+  <link rel="canonical" href="https://mykk.us/removed">
+  <meta name="robots" content="noindex,follow">
+  <title>Removed - MyKK</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0f">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Theme init before first paint: system preference by default,
+       header toggle overrides and persists (family dev-standards §1/§14). -->
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('wz-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+  <script defer data-domain="mykk.us" src="https://plausible.tgwab.us/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+  <style>
+    .rm { max-width: 40rem; margin-inline: auto; padding: 48px 20px 24px; width: 100%; }
+    .rm h1 { font-size: 2rem; margin: 0; color: var(--ink); }
+    .rm h1:focus { outline: none; }
+    .rm-mark { display: block; width: 56px; height: 56px; margin-bottom: 18px; }
+    .rm-lead { margin: 12px 0 0; color: var(--ink2); font-size: 1.0625rem; line-height: 1.6; }
+    .rm-card { margin-top: 28px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .rm-card fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .rm-card legend { font-family: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.25; padding: 0; margin: 0 0 14px; color: var(--ink); }
+    .rm-opt { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer; line-height: 1.4; }
+    .rm-opt:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .rm-opt input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--bg); }
+    .rm-opt input:checked { border: 6px solid var(--accent); }
+    .rm-field { display: block; margin-top: 18px; }
+    .rm-field > span { display: block; font-weight: 600; font-size: .9375rem; color: var(--ink); }
+    .rm-field > span i { font-style: normal; font-weight: 400; color: var(--ink2); }
+    .rm-field textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+    .rm-help { margin: 6px 0 0; font-size: .875rem; line-height: 1.5; color: var(--ink2); }
+    .rm-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 20px; }
+    .rm-go p { margin: 0; font-size: .9375rem; color: var(--ink2); }
+    .rm-go .btn:disabled { cursor: not-allowed; opacity: .6; transform: none; box-shadow: none; }
+    /* Heard, not seen: the button shows the same word. */
+    .rm-go #rm-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .rm-err { margin: 20px 0 0; padding: 12px 14px; border-left: 4px solid #c2410c; border-radius: 6px; background: color-mix(in srgb, #ea580c 12%, transparent); color: var(--ink); font-size: .9375rem; line-height: 1.5; }
+    .rm-note { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.55; color: var(--ink2); }
+    .rm a:not(.btn) { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+    .rm-more { display: grid; gap: 16px; margin-top: 32px; }
+    .rm-more section { padding: 20px 24px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; }
+    .rm-more h2 { font-size: 1.0625rem; margin: 0; color: var(--ink); }
+    .rm-more p { margin: 6px 0 0; font-size: .9375rem; line-height: 1.6; color: var(--ink2); }
+    .rm-more .btn { margin-top: 14px; }
+    @media (min-width: 768px) { .rm { padding-top: 64px; } .rm h1 { font-size: 2.5rem; } .rm-more { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur">
+    <nav class="container-site flex min-h-16 items-center gap-4" aria-label="Main">
+      <a href="/" class="flex items-center gap-2.5 font-display text-lg font-extrabold text-ink no-underline">
+        <!-- Each app serves its own brand mark at /favicon.svg, so the nav logo
+             matches the browser-tab favicon and differs per site. -->
+        <img src="/favicon.svg" alt="" width="28" height="28" aria-hidden="true" />
+        MyKK
+      </a>
+
+      <div class="ml-auto hidden items-center gap-6 desk:flex">
+        <a href="/#features" class="text-sm font-medium text-ink2 no-underline hover:text-ink">Features</a>
+        <a href="/#how-it-works" class="text-sm font-medium text-ink2 no-underline hover:text-ink">How it works</a>
+        <a href="/#pricing" class="text-sm font-medium text-ink2 no-underline hover:text-ink">Pricing</a>
+        <a href="/#faq" class="text-sm font-medium text-ink2 no-underline hover:text-ink">FAQ</a>
+        <a href="https://chrome.google.com/webstore/detail/ipeboldhljgjleidbklaanchekkdnjlo?utm_source=mykk_website&amp;utm_medium=cta&amp;utm_campaign=nav" class="btn btn-primary text-sm">Install Free</a>
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="ml-auto flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink2 hover:text-ink desk:ml-0"
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+        type="button"
+      >
+        <svg class="theme-icon-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="theme-icon-moon hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+
+      <button
+        id="menu-toggle"
+        class="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink2 desk:hidden"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        type="button"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-line bg-bg desk:hidden">
+      <div class="container-site flex flex-col gap-1 py-3">
+        <a href="/#features" class="rounded-lg px-3 py-2.5 font-medium text-ink2 no-underline hover:bg-tertiary hover:text-ink">Features</a>
+        <a href="/#how-it-works" class="rounded-lg px-3 py-2.5 font-medium text-ink2 no-underline hover:bg-tertiary hover:text-ink">How it works</a>
+        <a href="/#pricing" class="rounded-lg px-3 py-2.5 font-medium text-ink2 no-underline hover:bg-tertiary hover:text-ink">Pricing</a>
+        <a href="/#faq" class="rounded-lg px-3 py-2.5 font-medium text-ink2 no-underline hover:bg-tertiary hover:text-ink">FAQ</a>
+        <a href="https://chrome.google.com/webstore/detail/ipeboldhljgjleidbklaanchekkdnjlo?utm_source=mykk_website&amp;utm_medium=cta&amp;utm_campaign=nav" class="btn btn-primary mt-2">Install Free</a>
+      </div>
+    </div>
+  </header>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const sun = document.querySelector('.theme-icon-sun');
+      const moon = document.querySelector('.theme-icon-moon');
+
+      const isDark = () =>
+        root.dataset.theme === 'dark' ||
+        (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      const paint = () => {
+        const dark = isDark();
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        sun.classList.toggle('hidden', dark);
+        moon.classList.toggle('hidden', !dark);
+      };
+      paint();
+
+      themeBtn.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('wz-theme', next); } catch {}
+        paint();
+      });
+
+      const menuBtn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        })
+      );
+    })();
+  </script>
+
+  <main id="main">
+
+  <!-- Chrome opens this page when somebody removes the extension (chrome.runtime.setUninstallURL in
+       MichalAFerber/mykk.us-extension). A shipped version keeps this address for good, so don't move it,
+       and the extension adds nothing to it: no version, no ID. privacy.html says so, and says what is
+       kept and for how long.
+
+       The Wizard sites have the same page. Turnstile's script is not in this one: it loads when somebody
+       picks an answer. The form is hidden until the script below runs, and
+       stays hidden without JavaScript, because it couldn't send. -->
+  <div class="rm">
+    <img class="rm-mark" src="/favicon.svg" alt="" width="56" height="56">
+    <h1 id="rm-title" tabindex="-1">MyKK is removed</h1>
+    <p id="rm-lead" class="rm-lead">Thanks for trying it.<span id="rm-ask" hidden> We have one question, and it’s fine to skip it.</span></p>
+
+    <form id="rm-form" class="rm-card" data-sitekey="0x4AAAAAAD3zZhlPo_O_mrmP" autocomplete="off" hidden>
+      <fieldset>
+        <legend>Why did you remove MyKK?</legend>
+        <label class="rm-opt"><input type="radio" name="answer" value="not_needed" required>I don’t need it anymore</label>
+        <label class="rm-opt"><input type="radio" name="answer" value="not_working" required>It didn’t work right</label>
+        <label class="rm-opt"><input type="radio" name="answer" value="missing_feature" required>It was missing something I wanted</label>
+        <label class="rm-opt"><input type="radio" name="answer" value="hard_to_use" required>It was hard to use</label>
+        <label class="rm-opt"><input type="radio" name="answer" value="too_paid" required>Too much of it needs a paid plan</label>
+        <label class="rm-opt"><input type="radio" name="answer" value="other" required>Something else</label>
+      </fieldset>
+      <div id="rm-more" hidden>
+        <label class="rm-field">
+          <span><span id="rm-label"></span> <i>(optional)</i></span>
+          <textarea name="comment" rows="3" maxlength="500" aria-describedby="rm-help"></textarea>
+        </label>
+        <p id="rm-help" class="rm-help">Please leave out names, email addresses, and anything private. We can’t reply here. If you want an answer, <a href="/support">write to us</a>.</p>
+        <div id="rm-check" tabindex="-1"></div>
+      </div>
+      <p id="rm-error" class="rm-err" role="alert" hidden>Your answer didn’t go through. Please try again in a moment.</p>
+      <div class="rm-go">
+        <button id="rm-send" class="btn btn-primary" type="submit">Send</button>
+        <p id="rm-status" role="status" tabindex="-1"></p>
+        <p>Or just close this tab.</p>
+      </div>
+      <p class="rm-note">We don’t ask who you are. We keep your answer, your comment, the product’s name, and the date for one year. When you pick an answer, Cloudflare checks that you’re not a bot. <a href="/privacy#removed">More about your privacy</a></p>
+    </form>
+
+    <div class="rm-more">
+      <section>
+        <h2>Changed your mind?</h2>
+        <p>MyKK is still free to install from the Chrome Web Store.</p>
+        <a class="btn btn-secondary" href="https://chrome.google.com/webstore/detail/ipeboldhljgjleidbklaanchekkdnjlo?utm_source=mykk_website&amp;utm_medium=cta&amp;utm_campaign=removed" target="_blank" rel="noopener">Install it again</a>
+      </section>
+      <section>
+        <h2>Still have a Pro plan or trial?</h2>
+        <p>Removing MyKK doesn’t cancel it, so it keeps going until you do. You can manage it any time at <a href="https://account.tgwab.us/dashboard" target="_blank" rel="noopener">account.tgwab.us</a>.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const el = (id) => document.getElementById(id);
+      const form = el('rm-form');
+      const { sitekey } = form.dataset;
+      form.hidden = false;
+      el('rm-ask').hidden = false;
+
+      // One check for each Send, because a token works once. Turnstile starts when an answer is picked.
+      // Send waits for its token, and gives up after 30 seconds.
+      let widget = null;
+      let loading = false;
+      let broken = false;
+      let asking = false;
+      let token = '';
+      let waiting = null;
+      const settle = (value) => {
+        token = value;
+        if (waiting) waiting(value);
+      };
+      // Turnstile wants a click, and Send is waiting for it: bring its box to the middle of the screen.
+      const show = () => {
+        if (!asking || !waiting) return;
+        el('rm-check').scrollIntoView({ block: 'center' });
+        el('rm-check').focus({ preventScroll: true });
+      };
+      const reset = () => {
+        broken = false;
+        asking = false;
+        window.turnstile.reset(widget);
+      };
+      const check = () => {
+        if (loading || widget !== null) return;
+        loading = true;
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.onload = () => {
+          loading = false;
+          widget = window.turnstile.render('#rm-check', {
+            sitekey,
+            appearance: 'interaction-only',
+            // Turnstile's usual box is 300 pixels wide, and a small phone has less room than that.
+            size: el('rm-check').clientWidth < 300 ? 'compact' : 'normal',
+            callback: settle,
+            'expired-callback': () => { token = ''; },
+            'error-callback': () => { broken = true; settle(''); },
+            'before-interactive-callback': () => { asking = true; show(); },
+            'after-interactive-callback': () => { asking = false; },
+          });
+        };
+        // An ad blocker, or no network. The next Send tries again.
+        script.onerror = () => { loading = false; script.remove(); settle(''); };
+        document.head.append(script);
+      };
+      const checked = () => {
+        if (token) return Promise.resolve(token);
+        if (broken) reset();
+        check();
+        return new Promise((resolve) => {
+          const timer = setTimeout(() => waiting(''), 30000);
+          waiting = (value) => { clearTimeout(timer); waiting = null; resolve(value); };
+          show();
+        });
+      };
+
+      form.addEventListener('change', (e) => {
+        if (e.target.name !== 'answer') return;
+        el('rm-label').textContent = e.target.value === 'other' ? 'What was it?' : 'Anything you’d like to add?';
+        el('rm-more').hidden = false;
+        check();
+      });
+
+      const send = async (answer, comment) => {
+        const turnstileToken = await checked();
+        if (!turnstileToken) return false;
+        const res = await fetch('https://mailer.tgwab.us/removed/mykk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answer, comment, turnstileToken }),
+          signal: AbortSignal.timeout(15000),
+        });
+        return res.ok && (await res.json()).saved === true;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const button = el('rm-send');
+        const status = el('rm-status');
+        // Disabling the button takes the focus away, so the status line beside it has it for now.
+        if (document.activeElement === button) status.focus({ preventScroll: true });
+        button.disabled = true;
+        button.textContent = status.textContent = 'Sending…';
+        el('rm-error').hidden = true;
+        const { answer, comment } = Object.fromEntries(new FormData(form));
+        if (await send(answer, comment).catch(() => false)) {
+          form.hidden = true;
+          el('rm-title').textContent = 'Thank you';
+          el('rm-lead').textContent = 'We got your answer, and it will help us make MyKK better. You can close this tab.';
+          el('rm-title').focus();
+          return;
+        }
+        token = '';
+        if (widget !== null) reset();
+        status.textContent = '';
+        el('rm-error').hidden = false;
+        button.textContent = 'Try again';
+        button.disabled = false;
+        // Unless somebody has gone on to something else, the focus comes back to it.
+        if ([document.body, status, el('rm-check')].includes(document.activeElement)) button.focus();
+      });
+    })();
+  </script>
+
+  </main>
+
+  <footer class="mt-20 border-t border-line bg-bg2">
+    <div class="container-site py-12">
+      <div class="grid grid-cols-2 gap-10 tab:grid-cols-4 desk:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+        <div class="col-span-2 tab:col-span-4 desk:col-span-1">
+          <a href="/" class="flex items-center gap-2 font-display text-base font-extrabold text-ink no-underline">
+            <!-- Per-site brand mark (matches the browser-tab favicon), same as the nav. -->
+            <img src="/favicon.svg" alt="" width="22" height="22" aria-hidden="true" />
+            MyKK
+          </a>
+          <p class="mt-3 text-sm text-ink2">Your browser's start page, reimagined. Open source and free forever.</p>
+          <!-- Under the description, not the copyright line: the repo belongs with
+               the brand it identifies, and the bottom strip is the credit line's. -->
+          <a href="https://github.com/MichalAFerber/mykk.us-dashboard" target="_blank" rel="noopener" class="btn btn-secondary mt-4" aria-label="MyKK on GitHub">
+            <svg class="h-5 w-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+        <nav aria-label="Tools" class="hidden desk:block"></nav>
+        <nav aria-label="Resources">
+          <h4 class="font-display text-sm font-bold uppercase tracking-wide text-muted">Resources</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/changelog" class="text-ink2 no-underline hover:text-accent">Changelog</a></li>
+            <li><a href="/docs" class="text-ink2 no-underline hover:text-accent">Docs</a></li>
+            <li><a href="/roadmap" class="text-ink2 no-underline hover:text-accent">Roadmap</a></li>
+            <li><a href="/support" class="text-ink2 no-underline hover:text-accent">Support</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="About">
+          <h4 class="font-display text-sm font-bold uppercase tracking-wide text-muted">About</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/#features" class="text-ink2 no-underline hover:text-accent">Features</a></li>
+            <li><a href="/#how-it-works" class="text-ink2 no-underline hover:text-accent">How it works</a></li>
+            <li><a href="/#pricing" class="text-ink2 no-underline hover:text-accent">Pricing</a></li>
+            <li><a href="/#faq" class="text-ink2 no-underline hover:text-accent">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h4 class="font-display text-sm font-bold uppercase tracking-wide text-muted">Legal</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/privacy" class="text-ink2 no-underline hover:text-accent">Privacy</a></li>
+            <li><a href="/terms" class="text-ink2 no-underline hover:text-accent">Terms</a></li>
+            <li><a href="/dmca" class="text-ink2 no-underline hover:text-accent">DMCA</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="mt-10 border-t border-line pt-6 text-center text-sm text-ink2">
+        <p>
+          © 2026 | Created with ❤️ by
+          <a href="https://michalferber.dev/" target="_blank" rel="noopener" class="text-accent no-underline hover:underline">Michal Ferber</a>, aka
+          <a href="https://techguywithabeard.com/" target="_blank" rel="noopener" class="text-accent no-underline hover:underline">TechGuyWithABeard</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -22,6 +22,7 @@ describe('Static site — required files', () => {
     'roadmap.html',
     'changelog.html',
     'thank-you.html',
+    'removed.html',
     'styles.css',
     'script.js',
     'checkout-email.js',
@@ -384,6 +385,9 @@ describe('privacy.html', () => {
     // code, and our own session token.
     expect(html).toMatch(/one-time code/i);
     expect(html).toMatch(/session token/i);
+    // An address with no account is not used again (mykk.us-extension
+    // worker/src/account.js, ASK_COOKIE_TTL_S, seven days).
+    expect(html).toContain('If the address you use has no MyKK account, a cookie at <code>api.mykk.us</code> remembers for up to seven days to ask you for an address again.');
   });
 
   // THE STORE-SUBMISSION BLOCKERS, pinned so they cannot silently return.
@@ -429,6 +433,12 @@ describe('privacy.html', () => {
     // Its sw.js answers with the stored page first, and fetches the new one for next time.
     expect(html).toContain('the copy of the dashboard it stored');
     expect(html).toContain('and your weather location and API key to OpenWeatherMap, without Pro.');
+  });
+
+  it('says a deleted record can be restored for up to 30 days', () => {
+    // Approved word for word, 2026-12-30.
+    const html = read('privacy.html');
+    expect(html).toContain('After we delete a record, our database&rsquo;s recovery history can still restore it for up to 30 days.');
   });
 
   it('says turning cloud sync off does not delete what was already synced', () => {
@@ -571,6 +581,7 @@ describe('contact routes through the support form, not an email address', () => 
     'roadmap.html',
     'changelog.html',
     'thank-you.html',
+    'removed.html',
     '404.html',
   ];
 
@@ -734,6 +745,74 @@ describe('privacy.html', () => {
     // Approved word for word, 2026-12-26.
     expect(html).toContain('We use Claude, an AI assistant made by Anthropic, to help us read and answer our mail.');
     expect(html).toContain('<li><strong>Anthropic</strong>');
+  });
+});
+
+describe('removed.html', () => {
+  // The page Chrome opens when somebody removes the extension (Michal, 2026-12-26).
+  const html = read('removed.html');
+
+  it('is out of search and out of the sitemap', () => {
+    expect(html).toContain('<meta name="robots" content="noindex,follow">');
+    expect(read('sitemap.xml')).not.toContain('/removed');
+  });
+
+  it('asks one question, with the six answers the mailer takes', () => {
+    const codes = [...html.matchAll(/<input type="radio" name="answer" value="(\w+)" required>/g)].map((m) => m[1]);
+    expect(codes).toEqual(['not_needed', 'not_working', 'missing_feature', 'hard_to_use', 'too_paid', 'other']);
+    expect(html).toContain('<textarea name="comment" rows="3" maxlength="500"');
+    expect(html).toContain('Why did you remove MyKK?');
+  });
+
+  // The page and privacy.html both say Cloudflare checks a visitor when an answer is picked, so its script may
+  // not be in the page.
+  it('loads nothing from Turnstile until an answer is picked', () => {
+    expect(html).not.toMatch(/<script[^>]*challenges\.cloudflare\.com/);
+    const start = html.indexOf('const check = () => {');
+    expect(start).toBeGreaterThan(0);
+    expect(html.indexOf('challenges.cloudflare.com/turnstile')).toBeGreaterThan(start);
+    const calls = [...html.matchAll(/^ *check\(\);$/gm)].map((m) => html.slice(0, m.index));
+    expect(calls).toHaveLength(2);
+    expect(calls[0].lastIndexOf('const checked = () => {')).toBeGreaterThan(start);
+    expect(calls[1].lastIndexOf("addEventListener('change'")).toBeGreaterThan(start);
+  });
+
+  it('uses the contact form\'s widget, and posts to a mailer the CSP allows', () => {
+    const key = /data-sitekey="([^"]+)"/;
+    expect(html.match(key)[1]).toBe(read('support.html').match(key)[1]);
+    const [, host] = html.match(/fetch\('(https:\/\/[^/]+)\/removed\/mykk'/);
+    expect(read('support.html')).toContain(`${host}/contact/mykk`);
+    expect(read('_headers').match(/Security-Policy:.*connect-src ([^;]*)/)[1].split(' ')).toContain(host);
+  });
+
+  it('says it is sending, gives up after 15 seconds, and gives the button the focus back after a failure', () => {
+    expect(html).toContain('<p id="rm-status" role="status" tabindex="-1"></p>');
+    expect(html).toMatch(/if \(document\.activeElement === button\) status\.focus\(\{ preventScroll: true \}\);\s+button\.disabled = true;\s+button\.textContent = status\.textContent = 'Sending…';/);
+    expect(html).toContain('signal: AbortSignal.timeout(15000),');
+    expect(html).toMatch(/button\.disabled = false;\s+\/\/[^\n]*\s+if \(\[document\.body, status, el\('rm-check'\)\]\.includes\(document\.activeElement\)\) button\.focus\(\);/);
+  });
+
+  it('shows Turnstile\'s box when Send waits for a click in it, and asks for the small one on a small phone', () => {
+    expect(html).toContain('<div id="rm-check" tabindex="-1"></div>');
+    expect(html).toContain("'before-interactive-callback': () => { asking = true; show(); },");
+    expect(html).toContain("size: el('rm-check').clientWidth < 300 ? 'compact' : 'normal',");
+  });
+
+  it('says thank you only when the answer was kept', () => {
+    expect(html).toContain('return res.ok && (await res.json()).saved === true;');
+  });
+});
+
+describe('privacy.html', () => {
+  // Approved word for word, 2026-12-26. removed.html links to this section.
+  it('says what is kept when somebody answers why they removed the extension', () => {
+    const html = read('privacy.html');
+    expect(read('removed.html')).toContain('href="/privacy#removed"');
+    expect(html).toContain('<h2 id="removed" style="scroll-margin-top:80px">If you remove the extension</h2>');
+    expect(html).toContain('We keep your answer, any comment you add, the product&rsquo;s name, and the date for one year');
+    expect(html).toContain('we don&rsquo;t keep your IP address with your answer');
+    expect(html).toContain('which are deleted automatically after one year');
+    expect(html).not.toContain('<p>We do not run an automated deletion schedule');
   });
 });
 

@@ -157,7 +157,7 @@
         <h2>How signing in to the extension works</h2>
         <ol>
           <li>You press &ldquo;Sign in&rdquo; in the extension popup. Your browser opens a window at <code>account.tgwab.us</code>, our sign-in page for MyKK and our other products.</li>
-          <li>You sign in there with a link we email you, with Google, or with a password or passkey you have added to your account. A cookie keeps you signed in on that page for up to seven days after you last use it, so next time you may skip this step.</li>
+          <li>You sign in there with a link we email you, with Google, or with a password or passkey you have added to your account. A cookie keeps you signed in on that page for up to seven days after you last use it, so next time you may skip this step. If the address you use has no MyKK account, a cookie at <code>api.mykk.us</code> remembers for up to seven days to ask you for an address again.</li>
           <li>If you choose Google, you sign in on Google&rsquo;s own pages. We ask Google for your name, email address, and profile picture, and nothing else. The extension itself gets nothing from Google.</li>
           <li>The window hands the extension a <strong>one-time code that expires after sixty seconds</strong>. The extension exchanges it, with its device identifier, for a <strong>MyKK session token</strong>. This token is ours, not Google&rsquo;s, and it works only for MyKK. The extension sends it with its requests to our API at <code>api.mykk.us</code>, which answers with your email address and subscription status.</li>
         </ol>
@@ -199,8 +199,13 @@
         <p><strong>What our server does with a URL you give it.</strong> The RSS and calendar endpoints fetch a URL you supplied, from our infrastructure. The fetch is guarded against being pointed at private networks, is capped at 2&nbsp;MB, and identifies itself upstream as <code>MyKK/1.0</code> with nothing about you attached. We do not store the URLs, and we do not store what comes back.</p>
         <p><strong>Where stock data comes from.</strong> By default we ask <strong>Yahoo Finance</strong>, sending only the ticker symbol or search text. If you have supplied a <strong>Marketstack</strong> key, we use Marketstack instead and forward your key to them as the API credential &mdash; so Marketstack sees your key and your symbols, and their terms govern what they do with it. Quote responses are cached for up to twenty-four hours, and symbol searches for up to seven days, keyed by symbol alone.</p>
 
+        <h2 id="removed" style="scroll-margin-top:80px">If you remove the extension</h2>
+        <p>When you remove MyKK, Chrome opens a page on this website that asks why. The page&rsquo;s address is the same for everyone, and it says nothing about you or your license. Answering is optional, and we don&rsquo;t save an answer unless you press Send.</p>
+        <p>We keep your answer, any comment you add, the product&rsquo;s name, and the date for one year, and we use them only to improve MyKK. We don&rsquo;t ask for your name or email address, and we don&rsquo;t keep your IP address with your answer. Because an answer doesn&rsquo;t say who sent it, we can&rsquo;t find or delete one person&rsquo;s answer.</p>
+        <p>When you pick an answer, Cloudflare Turnstile checks that you&rsquo;re not a bot. To do that, it sees your IP address and details about your browser, as its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">privacy addendum</a> explains.</p>
+
         <h2>How long we keep it</h2>
-        <p>We do not run an automated deletion schedule, and we would rather say so than imply one. In practice:</p>
+        <p>With one exception, we do not run an automated deletion schedule, and we would rather say so than imply one. The exception is the answers people give when they remove the extension, which are deleted automatically after one year. For everything else, in practice:</p>
         <ul>
           <li><strong>Local data</strong> lasts until you clear your browser storage or uninstall the extension. Signing out in the extension popup clears the session token and cached subscription status, but not the device identifier.</li>
           <li><strong>Account, subscription, license, and device-activation records</strong> persist until you ask us to remove them. A device you have signed out of is marked deactivated rather than deleted.</li>
@@ -209,7 +214,7 @@
           <li><strong>Cancelled subscriptions</strong> are kept, marked inactive, so access can be restored if you resubscribe.</li>
           <li><strong>Stripe</strong> keeps payment and invoice records under its own retention rules.</li>
         </ul>
-        <p>Deletion is on request and we act on it &mdash; see &ldquo;Your rights and controls&rdquo; below.</p>
+        <p>Deletion is on request and we act on it &mdash; see &ldquo;Your rights and controls&rdquo; below. After we delete a record, our database&rsquo;s recovery history can still restore it for up to 30 days.</p>
 
         <h2>How we use your data</h2>
         <ul>
