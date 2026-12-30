@@ -163,7 +163,7 @@
           <!-- Getting Started -->
           <div id="getting-started" class="docs-section">
             <h2>Getting Started</h2>
-            <p>MyKK is a single HTML file dashboard that replaces your browser's new tab or start page. There are no build tools, no server requirements, and no dependencies. Simply download the file and open it in your browser, or visit the Cloud Dashboard at <a href="https://start.mykk.us" target="_blank" rel="noopener">start.mykk.us</a> to get started instantly.</p>
+            <p>MyKK is a single HTML file dashboard that you can use as your browser's start page. There are no build tools, no server requirements, and no dependencies. Simply download the file and open it in your browser, or visit the Cloud Dashboard at <a href="https://start.mykk.us" target="_blank" rel="noopener">start.mykk.us</a> to get started instantly.</p>
             <p>Everything runs client-side in your browser. Your data is stored locally in your browser's localStorage by default. If you sign in with Google, your settings and bookmarks can sync across devices via Firebase.</p>
             <p>MyKK is open source and free to use. A Pro subscription unlocks additional widgets like Weather, iFrame embeds, RSS feeds, and more.</p>
           </div>
@@ -182,13 +182,13 @@
             <ol>
               <li>Visit <a href="https://start.mykk.us" target="_blank" rel="noopener">start.mykk.us</a> in your browser.</li>
               <li>The dashboard loads instantly. Bookmark it or set it as your homepage.</li>
-              <li>Sign in with Google to enable cloud sync and Pro features.</li>
+              <li>To turn on cloud sync, sign in with Google in Settings. Pro features need the Chrome extension.</li>
             </ol>
             <h3>Option 3: Chrome Extension</h3>
             <ol>
               <li>Install from the <a href="https://chrome.google.com/webstore/detail/ipeboldhljgjleidbklaanchekkdnjlo" target="_blank" rel="noopener">Chrome Web Store</a>.</li>
-              <li>Every new tab will automatically open your MyKK dashboard.</li>
-              <li>Sign in with Google to activate Pro features and sync across devices.</li>
+              <li>To open your dashboard, click the extension icon, then <strong>"Open Dashboard"</strong>.</li>
+              <li>To activate Pro, click the extension icon and sign in with the email address you used to subscribe.</li>
             </ol>
             <h3>Install as an App (PWA)</h3>
             <p>MyKK is a Progressive Web App, so you can install the Cloud Dashboard like a native app and use it offline:</p>
@@ -275,7 +275,7 @@
             <p>A personalized greeting message that changes based on the time of day (Good Morning, Good Afternoon, Good Evening). Set your name in Settings to see a personalized greeting like "Good Morning, Alex".</p>
 
             <h3>Quotes</h3>
-            <p>Displays an inspirational or thought-provoking quote that rotates automatically. A fresh quote appears each time you open a new tab or refresh the page.</p>
+            <p>Displays an inspirational or thought-provoking quote that rotates automatically. A fresh quote appears each time you open or refresh the page.</p>
 
             <h3>Notepad</h3>
             <p>A versatile text editor that auto-saves to your browser. The Notepad now has <strong>3 modes</strong>:</p>
@@ -354,7 +354,7 @@
           <!-- Pro Features -->
           <div id="pro-features" class="docs-section">
             <h2>Pro Features <span style="background:linear-gradient(135deg,#667eea,#e040fb);color:white;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:100px;margin-left:6px;vertical-align:middle;">Pro</span></h2>
-            <p>Pro features are available with a MyKK Pro subscription. Subscribe at <a href="https://mykk.us/#pricing" target="_blank" rel="noopener">mykk.us</a>, then sign in with the same Google account on the Cloud Dashboard or Chrome extension to unlock them.</p>
+            <p>Pro features are available with a MyKK Pro subscription. Subscribe at <a href="https://mykk.us/#pricing" target="_blank" rel="noopener">mykk.us</a>, then sign in to the Chrome extension with the same email address to unlock them on the Cloud Dashboard.</p>
 
             <h3>Weather &amp; Radar <span style="background:linear-gradient(135deg,#667eea,#e040fb);color:white;font-size:0.6rem;font-weight:700;padding:1px 6px;border-radius:100px;margin-left:4px;vertical-align:middle;">Pro</span></h3>
             <p>A full-featured weather widget showing current conditions, temperature, humidity, wind speed, and a 5-day forecast. Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a>.</p>
@@ -416,7 +416,7 @@
             <p>Add your ticker symbols (e.g., AAPL, GOOGL, TSLA) and the widget will display current prices, daily change, and percentage change.</p>
 
             <h3>Daily Focus <span style="background:linear-gradient(135deg,#667eea,#e040fb);color:white;font-size:0.6rem;font-weight:700;padding:1px 6px;border-radius:100px;margin-left:4px;vertical-align:middle;">Pro</span></h3>
-            <p>Set a single main goal for the day. The Daily Focus widget prominently displays your focus item so you stay on track every time you open a new tab. It resets each day so you can set a fresh goal.</p>
+            <p>Set a single main goal for the day. The Daily Focus widget prominently displays your focus item so you stay on track every time you open your dashboard. It resets each day so you can set a fresh goal.</p>
 
             <h3>To-Do List <span style="background:linear-gradient(135deg,#667eea,#e040fb);color:white;font-size:0.6rem;font-weight:700;padding:1px 6px;border-radius:100px;margin-left:4px;vertical-align:middle;">Pro</span></h3>
             <p>A simple, fast to-do list built right into your dashboard. Add tasks, check them off, and remove completed items. Tasks are saved and synced across devices if you have Cloud Sync enabled.</p>
@@ -468,30 +468,30 @@
               <li><strong>No build step required.</strong> The file is ready to serve as-is.</li>
               <li><strong>No database needed.</strong> All user data is stored in the visitor's browser localStorage.</li>
               <li><strong>No server-side code.</strong> Everything runs client-side in the browser.</li>
-              <li><strong>Cloud Sync and Pro features</strong> still work when self-hosting, as long as you sign in with Google. These features connect to MyKK's Firebase backend.</li>
+              <li><strong>Cloud Sync</strong> needs a Firebase project of your own when self-hosting. <strong>Pro features</strong> work only on the Cloud Dashboard at start.mykk.us.</li>
             </ul>
           </div>
 
           <!-- Chrome Extension -->
           <div id="chrome-extension" class="docs-section">
             <h2>Chrome Extension</h2>
-            <p>The MyKK Chrome extension replaces your new tab page with the MyKK dashboard.</p>
+            <p>The MyKK Chrome extension unlocks Pro features on the Cloud Dashboard. It does not change your new tab page.</p>
             <h3>Installation</h3>
             <ol>
               <li>Visit the <a href="https://chrome.google.com/webstore/detail/ipeboldhljgjleidbklaanchekkdnjlo" target="_blank" rel="noopener">Chrome Web Store listing</a>.</li>
               <li>Click <strong>"Add to Chrome"</strong>.</li>
-              <li>Open a new tab &mdash; MyKK will appear automatically.</li>
+              <li>Click the extension icon, then <strong>"Open Dashboard"</strong>.</li>
             </ol>
             <h3>How it works</h3>
-            <p>The extension works specifically with the <strong>Cloud Dashboard</strong> at <a href="https://start.mykk.us" target="_blank" rel="noopener">start.mykk.us</a>. When you open a new tab, the extension loads the Cloud Dashboard and handles Google authentication for Pro features and Cloud Sync.</p>
+            <p>The extension works specifically with the <strong>Cloud Dashboard</strong> at <a href="https://start.mykk.us" target="_blank" rel="noopener">start.mykk.us</a>. Sign in to the extension, and it unlocks Pro features there. Cloud Sync has its own Google sign-in, in the dashboard&rsquo;s Settings.</p>
             <h3>Pro activation</h3>
             <ol>
               <li>Subscribe to Pro at <a href="https://mykk.us/#pricing" target="_blank" rel="noopener">mykk.us</a>.</li>
               <li>Install the Chrome extension.</li>
-              <li>Sign in with the <strong>same Google account</strong> you used to subscribe.</li>
+              <li>Click the extension icon and sign in with the <strong>same email address</strong> you used to subscribe.</li>
               <li>Pro features will unlock automatically.</li>
             </ol>
-            <p>The extension is optional. The dashboard works fully as a standalone HTML file or via the Cloud Dashboard URL. The extension simply provides a seamless new-tab experience and handles Pro subscription management.</p>
+            <p>The extension is optional. The dashboard works fully as a standalone HTML file or via the Cloud Dashboard URL. You need the extension only for Pro features.</p>
           </div>
 
           <!-- FAQ -->
@@ -502,7 +502,7 @@
             <p>MyKK is a customizable browser start page / new tab dashboard. It is a single HTML file that runs entirely in your browser with no server requirements. It includes widgets like search, bookmarks, calendar, clock, notepad, paint canvas, and more. With a Pro subscription, you get additional widgets like weather, stock quotes, RSS feeds, and iFrame embeds.</p>
 
             <h3>Do I need to sign in?</h3>
-            <p>No. MyKK works fully without signing in. All your data is stored locally in your browser's localStorage. Signing in with Google is only needed if you want to enable Cloud Sync (to keep your settings across devices) or activate Pro features.</p>
+            <p>No. MyKK works fully without signing in. All your data is stored locally in your browser's localStorage. You only sign in to activate Pro, with the email address you used to subscribe, or to turn on Cloud Sync, with Google.</p>
 
             <h3>How do I get a weather API key?</h3>
             <ol>

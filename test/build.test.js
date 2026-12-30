@@ -367,13 +367,18 @@ describe('privacy.html', () => {
     expect(html).not.toMatch(/getAuthToken/i);
     // Chrome's identity API no longer manages any OAuth token for MyKK —
     // launchWebAuthFlow is redirect plumbing, and Google's tokens are held
-    // server-side by the Worker.
+    // server-side.
     expect(html).not.toMatch(/OAuth tokens are managed by Chrome/i);
   });
 
   it('describes the flow the extension actually uses', () => {
     const html = read('privacy.html');
-    // Sign-in happens on the Worker, not in the extension.
+    // Since extension 1.1.4, sign-in happens on the shared account page, not on
+    // the MyKK Worker and not only through Google.
+    expect(html).toContain('Your browser opens a window at <code>account.tgwab.us</code>');
+    expect(html).toContain('with a link we email you, with Google, or with a password or passkey');
+    expect(html).not.toMatch(/Sign in with Google&rdquo; in the extension popup/i);
+    expect(html).not.toMatch(/open a window at <code>api\.mykk\.us/i);
     expect(html).toContain('api.mykk.us');
     // The two artefacts that replaced the Google token: a short-lived one-time
     // code, and our own session token.
@@ -397,18 +402,33 @@ describe('privacy.html', () => {
 
   it('names every third party a widget can reach', () => {
     // The page named Stripe, Google, Cloudflare, and Plausible, and stopped.
-    // These five also receive data, three of them on the FREE tier with no
-    // account at all.
+    // These receive data too, or are contacted by the browser, most of them on
+    // the FREE tier with no account at all.
     const html = read('privacy.html');
     for (const party of [
       'Yahoo Finance',
       'Marketstack',
       'rss2json',
-      'corsproxy.io',
-      'allorigins.win',
+      'jsDelivr',
+      'unpkg',
+      'cdnjs',
+      'QuoteSlate',
+      'OpenWeatherMap',
+      'CARTO',
     ]) {
       expect(html, party).toContain(party);
     }
+    // mykk.us-dashboard index.html: loadRssFeed and loadIcsEvents need Pro, and
+    // extProxySupported sends an extension older than 1.0.6 to these three.
+    expect(html).toContain('none of the three is fetched');
+    expect(html).toContain('older than 1.0.6');
+    for (const service of ['api.rss2json.com', 'corsproxy.io', 'allorigins.win']) {
+      expect(html, service).toContain(`<code>${service}</code>`);
+    }
+    expect(html).not.toContain('That happens even though the widget is hidden.');
+    // Its sw.js answers with the stored page first, and fetches the new one for next time.
+    expect(html).toContain('the copy of the dashboard it stored');
+    expect(html).toContain('and your weather location and API key to OpenWeatherMap, without Pro.');
   });
 
   it('says turning cloud sync off does not delete what was already synced', () => {
@@ -420,9 +440,10 @@ describe('privacy.html', () => {
   });
 
   it('states the session lifetime the Worker actually issues', () => {
-    // better-auth's 7-day default was correct until @tgwab/auth 0.3.1 landed in
-    // mykk.us-extension #19, which sets expiresIn to 30 days.
+    // 30 days from sign-in, and using the token does not extend it
+    // (tgwab-account src/api.js). Only the older session token slides.
     const html = read('privacy.html');
+    expect(html).not.toMatch(/thirty days and is renewed while you keep using it/i);
     expect(html).toMatch(/session token is valid for thirty days/i);
     expect(html).not.toMatch(/session token is valid for seven days/i);
   });
@@ -433,6 +454,21 @@ describe('privacy.html', () => {
     const html = read('privacy.html');
     expect(html).not.toMatch(/a hashed device identifier, the browser name/i);
     expect(html).not.toMatch(/the IP address and browser user-agent string/i);
+  });
+
+  it('says what each sign-out ends', () => {
+    // The extension's sign-out ends its own token (mykk.us-extension
+    // worker/src/routes.js, handleDeactivate); signing out at account.tgwab.us
+    // ends them all (tgwab-account src/revoke.js).
+    const html = read('privacy.html');
+    expect(html).not.toMatch(/Signing out revokes the session record immediately/i);
+    expect(html).toContain('Signing out in the extension ends its MyKK session token at once');
+    expect(html).toContain('ends every MyKK session token on your account');
+    // Sign-out clears the device even when the server can't be reached; the
+    // token then lasts its thirty days, as the Sessions line says.
+    expect(html).toContain('if it cannot reach us, the token ends when its thirty days are up');
+    expect(html).toContain('if it can reach us, deactivates the device and ends the token at once');
+    expect(html).toContain('valid for thirty days, or until you sign out');
   });
 
   it('names the mail the Worker sends, and does not claim it sends none', () => {
@@ -682,4 +718,56 @@ describe('roadmap.html', () => {
     const marked = items().filter((i) => i.isPro).map((i) => i.title).sort();
     expect(marked).toEqual(Object.keys(PRO_FEATURES).sort());
   });
+});
+
+describe('privacy.html', () => {
+  // Michal, 2026-12-26: buyers get emails about other products only if they ask
+  // for them, and there is no way to ask yet. Any newsletter, from MailerLite or a
+  // replacement, must be opt-in, and this page must say how before this changes.
+  it('says buyers get no email about other products, and names who gets their address', () => {
+    const html = read('privacy.html');
+    expect(html).not.toMatch(/MailerLite|one-click unsubscribe|tell you about our other products/i);
+    expect(html).toContain('We don&rsquo;t send you emails about our other products.');
+    expect(html).toContain('Forward Email delivers our emails, so it gets your address to do that.');
+    expect(html).toContain('<li><strong>Forward Email</strong>');
+    expect(html).toContain('<li><strong>Proton</strong>');
+    // Approved word for word, 2026-12-26.
+    expect(html).toContain('We use Claude, an AI assistant made by Anthropic, to help us read and answer our mail.');
+    expect(html).toContain('<li><strong>Anthropic</strong>');
+  });
+});
+
+describe('how to turn on Pro', () => {
+  // Pro follows the email address used to subscribe, signed in from the
+  // extension. Google is one way to sign in, not the requirement, and Google
+  // sign-in on the dashboard turns on cloud sync only: Pro there comes from the
+  // extension (isExtensionSubscriptionActive in mykk.us-dashboard/index.html).
+  it.each(['index.html', 'terms.html', 'docs.html', 'roadmap.html', 'thank-you.html'])(
+    '%s does not tie Pro to a Google account',
+    (page) => {
+      const html = read(page);
+      expect(html).not.toMatch(/same Google account/i);
+      expect(html).not.toMatch(/Google[^.<]*(?:activate Pro|and Pro features|for Pro features)/i);
+      expect(html).not.toMatch(/Pro features<\/strong>[^<]*sign in with Google/i);
+      expect(html).not.toMatch(/beyond Google[^<]*activate Pro/i);
+    }
+  );
+});
+
+describe('the new tab page', () => {
+  // The extension has not replaced it since 1.0.3 (no chrome_url_overrides in
+  // mykk.us-extension/manifest.json), and the store page says so. What is left
+  // here is a kind of page, a browser's own menu name, or that denial.
+  it.each(['index.html', 'docs.html', 'thank-you.html', 'support.html'])(
+    '%s does not say MyKK takes it over',
+    (page) => {
+      const rest = read(page)
+        .replace(/<meta name="keywords"[^>]*>/, '')
+        .replace('"Start, home, and new tabs"', '')
+        .replace('start page / new tab dashboard', '')
+        .replace('It does not change your new tab page.', '');
+      expect(rest).not.toMatch(/new[- ]tab/i);
+      expect(rest).not.toMatch(/easier to set as your start page/i);
+    }
+  );
 });
