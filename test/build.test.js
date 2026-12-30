@@ -437,6 +437,16 @@ describe('privacy.html', () => {
     expect(html).toContain('and your weather location and API key to OpenWeatherMap, without Pro.');
   });
 
+  it('says what the extension keeps and when it asks us again', () => {
+    // From 1.3.1: the popup asks for the renewal date and never saves it.
+    const html = read('privacy.html');
+    expect(html).toContain('rechecks this with our API roughly once a day, and when you open its popup while Pro is on.');
+    // utils/signin.js and utils/storage.js, ASK_FOR_ACCOUNT.
+    expect(html).toContain('whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.');
+    // Approved word for word, 2026-12-30.
+    expect(html).toContain('After we delete a record, our database&rsquo;s recovery history can still restore it for up to 30 days.');
+  });
+
   it('says turning cloud sync off does not delete what was already synced', () => {
     // `signOutUser()` calls auth.signOut() and nothing else; no code path in the
     // dashboard deletes the Firestore document.
