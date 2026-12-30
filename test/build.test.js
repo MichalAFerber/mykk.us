@@ -385,6 +385,8 @@ describe('privacy.html', () => {
     // code, and our own session token.
     expect(html).toMatch(/one-time code/i);
     expect(html).toMatch(/session token/i);
+    // From 1.3.1, the emailed link can finish in its own tab.
+    expect(html).toContain('The window, or the tab where you open our emailed link, hands the extension a <strong>one-time code');
     // An address with no account is not used again (mykk.us-extension
     // worker/src/account.js, ASK_COOKIE_TTL_S, seven days).
     expect(html).toContain('If the address you use has no MyKK account, a cookie at <code>api.mykk.us</code> remembers for up to seven days to ask you for an address again.');
@@ -433,6 +435,14 @@ describe('privacy.html', () => {
     // Its sw.js answers with the stored page first, and fetches the new one for next time.
     expect(html).toContain('the copy of the dashboard it stored');
     expect(html).toContain('and your weather location and API key to OpenWeatherMap, without Pro.');
+  });
+
+  it('says what the extension keeps and when it asks us again', () => {
+    // From 1.3.1: the popup asks for the renewal date and never saves it.
+    const html = read('privacy.html');
+    expect(html).toContain('rechecks this with our API roughly once a day, and when you open its popup while Pro is on.');
+    // utils/signin.js and utils/storage.js, ASK_FOR_ACCOUNT.
+    expect(html).toContain('whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.');
   });
 
   it('says a deleted record can be restored for up to 30 days', () => {
