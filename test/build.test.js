@@ -614,6 +614,14 @@ describe('terms.html', () => {
   it('renders an h1 heading', () => {
     expect(read('terms.html')).toMatch(/<h1[^>]*>/i);
   });
+
+  it('says how to cancel, where the homepage\'s "How to cancel" goes', () => {
+    expect(read('index.html')).toContain('<a href="/terms.html#cancel">How to cancel</a>');
+    const [, words] = read('terms.html').match(/<p id="cancel"[^>]*>(.*?)<\/p>/) ?? [];
+    expect(words?.replace(/<[^>]+>/g, '')).toBe(
+      'To cancel, go to account.tgwab.us, open MyKK, and click Manage, and then Manage billing.'
+    );
+  });
 });
 
 describe('robots.txt', () => {
