@@ -385,8 +385,8 @@ describe('privacy.html', () => {
     // code, and our own session token.
     expect(html).toMatch(/one-time code/i);
     expect(html).toMatch(/session token/i);
-    // From 1.3.1, the emailed link can finish in its own tab.
-    expect(html).toContain('The window, or the tab where you open our emailed link, hands the extension a <strong>one-time code');
+    // From 1.3.1, the emailed link can finish in its own tab. The store may still serve 1.3.0.
+    expect(html).toContain('The window (or, in version 1.3.1 and later, the tab where you open our emailed link) hands the extension a <strong>one-time code');
     // An address with no account is not used again (mykk.us-extension
     // worker/src/account.js, ASK_COOKIE_TTL_S, seven days).
     expect(html).toContain('If the address you use has no MyKK account, a cookie at <code>api.mykk.us</code> remembers for up to seven days to ask you for an address again.');
@@ -440,9 +440,13 @@ describe('privacy.html', () => {
   it('says what the extension keeps and when it asks us again', () => {
     // From 1.3.1: the popup asks for the renewal date and never saves it.
     const html = read('privacy.html');
-    expect(html).toContain('rechecks this with our API roughly once a day, and when you open its popup while Pro is on.');
+    expect(html).toContain('rechecks this with our API roughly once a day and, in version 1.3.1 and later, when you open its popup while Pro is on.');
     // utils/signin.js and utils/storage.js, ASK_FOR_ACCOUNT.
-    expect(html).toContain('whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.');
+    expect(html).toContain('in version 1.3.1 and later, whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.');
+  });
+
+  it('carries the Limited Use sentence Google asks for, in its words', () => {
+    expect(read('privacy.html').replace(/<[^>]+>/g, '')).toContain('The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.');
   });
 
   it('says a deleted record can be restored for up to 30 days', () => {
