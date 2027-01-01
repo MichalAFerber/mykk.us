@@ -144,7 +144,7 @@
   <section class="legal-page">
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p><strong>Last updated:</strong> December 30, 2026</p>
+      <p><strong>Last updated:</strong> January 1, 2027</p>
 
       <div class="legal-content">
         <p>MyKK is a browser start page in two parts: the MyKK Cloud Dashboard at <a href="https://start.mykk.us">start.mykk.us</a>, which is free and open source and needs no account, and the MyKK.us browser extension, which activates Pro features for subscribers. What you create in the dashboard &mdash; bookmarks, notes, widget layout, and theme &mdash; is kept in your own browser by default. Our servers hold account, subscription, license, and device-activation records; the settings you choose to sync; and, when a widget refreshes, whatever that widget has to fetch. This policy sets out exactly what leaves your device, where it goes, how long it stays, and how to have it removed.</p>
@@ -159,7 +159,7 @@
           <li>You press &ldquo;Sign in&rdquo; in the extension popup. Your browser opens a window at <code>account.tgwab.us</code>, our sign-in page for MyKK and our other products.</li>
           <li>You sign in there with a link we email you, with Google, or with a password or passkey you have added to your account. A cookie keeps you signed in on that page for up to seven days after you last use it, so next time you may skip this step. If the address you use has no MyKK account, a cookie at <code>api.mykk.us</code> remembers for up to seven days to ask you for an address again.</li>
           <li>If you choose Google, you sign in on Google&rsquo;s own pages. We ask Google for your name, email address, and profile picture, and nothing else. The extension itself gets nothing from Google.</li>
-          <li>The window hands the extension a <strong>one-time code that expires after sixty seconds</strong>. The extension exchanges it, with its device identifier, for a <strong>MyKK session token</strong>. This token is ours, not Google&rsquo;s, and it works only for MyKK. The extension sends it with its requests to our API at <code>api.mykk.us</code>, which answers with your email address and subscription status.</li>
+          <li>The window, or the tab where you open our emailed link, hands the extension a <strong>one-time code that expires after sixty seconds</strong>. The extension exchanges it, with its device identifier, for a <strong>MyKK session token</strong>. This token is ours, not Google&rsquo;s, and it works only for MyKK. The extension sends it with its requests to our API at <code>api.mykk.us</code>, which answers with your email address and subscription status.</li>
         </ol>
         <p>A MyKK session token is valid for thirty days, or until you sign out. After that, you sign in again. Our API also still accepts an older session token, issued by the Google sign-in this one replaced, and renews it while it is used.</p>
 
@@ -167,9 +167,11 @@
         <ul>
           <li><strong>Session token</strong> &mdash; the bearer described above, in <code>chrome.storage.local</code>.</li>
           <li><strong>Device identifier</strong> &mdash; a random identifier generated once per browser installation, so we can enforce the per-subscription device limit (three by default).</li>
-          <li><strong>Cached subscription status</strong> &mdash; your plan and email address, so Pro features work without a request on every page load. The extension rechecks this with our API roughly once a day.</li>
+          <li><strong>Cached subscription status</strong> &mdash; your plan and email address, so Pro features work without a request on every page load. The extension rechecks this with our API roughly once a day, and when you open its popup while Pro is on.</li>
+          <li><strong>Sign-in notes</strong> &mdash; whether to ask for an address the next time you sign in, and, until you close your browser, the sign-in in progress and why the last one failed.</li>
         </ul>
         <p>The extension does not read your browsing history, the contents of other tabs or windows, or form data.</p>
+        <p>The use of information received from Google APIs will adhere to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 
         <h2>What our servers store</h2>
         <p>Our API and database run on Cloudflare. The records are:</p>
